@@ -1,59 +1,159 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 📢 Aplikasi Pengaduan Masyarakat (Laravel)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi Web Pengaduan Masyarakat berbasis **Laravel** (Custom Authentication tanpa Starter Kit seperti Breeze/Jetstream). Proyek ini dirancang menyerupai standar Uji Kompetensi Keahlian (UKK) Rekayasa Perangkat Lunak (RPL), dengan memisahkan hak akses menjadi tiga peran: **Admin**, **Petugas**, dan **Masyarakat**.
 
-## About Laravel
+Tampilan antarmuka (UI/UX) dibangun menggunakan **AdminLTE v3** dan **Bootstrap 5** via CDN agar ringan dan responsif.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## ✨ Fitur Utama
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Sistem ini menggunakan satu tabel autentikasi (`petugas`) dengan pembagian level/role otomatis:
 
-## Learning Laravel
+### 👤 1. Role: Masyarakat (Pelapor)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+* **Registrasi & Login:** Mendaftar akun mandiri dengan validasi NIK (16 digit).
+* **Tulis Pengaduan:** Mengirimkan detail laporan beserta lampiran foto bukti.
+* **Riwayat Laporan:** Melihat daftar laporan yang pernah dibuat beserta statusnya (Menunggu, Diproses, Selesai).
+* **Lihat Tanggapan:** Membaca balasan atau tanggapan langsung dari Petugas/Admin.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 👮 2. Role: Petugas (Operasional)
 
-## Laravel Sponsors
+* **Login:** Masuk menggunakan akun yang dibuatkan oleh Admin.
+* **Manajemen Pengaduan:** Melihat seluruh laporan masuk dari masyarakat.
+* **Verifikasi & Tanggapan:** Mengubah status laporan dan memberikan balasan/tanggapan resmi kepada pelapor.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### 👑 3. Role: Admin (Administrator)
 
-### Premium Partners
+* **Memiliki Semua Hak Petugas:** Dapat melakukan verifikasi dan menanggapi laporan.
+* **Kelola Akun (User Management):** Menambah, melihat, dan menghapus akun untuk level Petugas maupun Admin lainnya.
+* **Generate Laporan:** Mencetak rekapitulasi seluruh data pengaduan yang masuk dalam format rapi (Print/PDF).
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+---
 
-## Contributing
+## 🛠️ Teknologi yang Digunakan
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+* **Framework:** Laravel (v10 / v11)
+* **Database:** MySQL / MariaDB
+* **Authentication:** Custom Auth (menggunakan trait `Authenticatable` pada model kustom `Petugas`)
+* **Frontend:** AdminLTE v3, Bootstrap 5, FontAwesome (via CDN)
 
-## Code of Conduct
+---
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## 🚀 Panduan Instalasi & Setup
 
-## Security Vulnerabilities
+Ikuti langkah-langkah berikut untuk menjalankan proyek ini di komputer lokal Anda:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 1. Persiapan Kebutuhan Sistem
 
-## License
+Pastikan Anda sudah menginstal:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+* PHP (Versi 8.1 atau lebih baru)
+* Composer
+* Web Server lokal (XAMPP / Laragon)
+
+### 2. Kloning Proyek
+
+Jika Anda menggunakan Git, jalankan:
+
+```bash
+git clone https://github.com/wahyuprogram/pengaduan_masyarakatt
+cd pengaduan_masyarakat
+
+```
+
+### 3. Instalasi Dependensi
+
+Jalankan perintah composer untuk menginstal paket Laravel:
+
+```bash
+composer install
+
+```
+
+### 4. Konfigurasi Environment (Database)
+
+1. Salin file `.env.example` menjadi `.env`.
+```bash
+cp .env.example .env
+
+```
+
+
+2. Buka file `.env` dan atur koneksi database Anda:
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=pengaduan_masyarakat  # Sesuaikan dengan nama database Anda di phpMyAdmin
+DB_USERNAME=root
+DB_PASSWORD=
+
+```
+
+
+3. Generate *Application Key*:
+```bash
+php artisan key:generate
+
+```
+
+
+
+### 5. Migrasi Database
+
+Pastikan database kosong sudah dibuat di phpMyAdmin, lalu jalankan:
+
+```bash
+php artisan migrate
+
+```
+
+### 6. Tautkan Folder Storage (Penting untuk Foto)
+
+Agar foto yang diunggah pelapor bisa ditampilkan di aplikasi, jalankan perintah ini untuk membuat *symlink*:
+
+```bash
+php artisan storage:link
+
+```
+
+### 7. Buat Akun Admin Pertama (Via Tinker)
+
+Karena sistem belum memiliki akun admin bawaan, buat akun pertama menggunakan Tinker:
+
+```bash
+php artisan tinker
+
+```
+
+Lalu *copy-paste* perintah ini dan tekan Enter:
+
+```php
+App\Models\Petugas::create(['nik' => '0000000000000001', 'nama' => 'Super Admin', 'username' => 'admin', 'password' => Hash::make('password123'), 'telp' => '08123456789', 'level' => 'admin']);
+
+```
+
+Ketik `exit` untuk keluar dari Tinker.
+
+### 8. Jalankan Server
+
+Mulai server development Laravel:
+
+```bash
+php artisan serve
+
+```
+
+Akses aplikasi di browser Anda melalui: `http://localhost:8000`
+
+---
+
+## 🔑 Default Login (Testing)
+
+Gunakan akun yang baru saja dibuat via Tinker untuk login pertama kali:
+
+* **Username:** `admin`
+* **Password:** `password123`
+
+Setelah masuk, Anda dapat membuat akun Petugas atau Admin lainnya melalui menu **Data Petugas**. Untuk mencoba fitur pelaporan, klik menu "Register a new membership" di halaman awal aplikasi.
